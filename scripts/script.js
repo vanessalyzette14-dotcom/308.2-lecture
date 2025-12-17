@@ -9,7 +9,7 @@
 
 
 
-// console.log('🚀 Program Starts 🚀')
+console.log('Program Starts')
 
 
 // If/ Else Statements - if (run this) else (run that)
@@ -101,10 +101,18 @@
 //     console.log("Grade: F");
 // }
 
+
+try {
+
+// Switch -----------------------------------------------------------
+
 let num1 = 13;
 let num2 = 23;
 
-let operand = '';
+let operand = '+';
+
+if(typeof num1 !== 'number') throw `Error: Variable ${num1} has to be a number`;
+// if(typeof num1 !== 'number') throw new Error (`Error: Variable ${num1} has to be a number`)
 
 switch (operand) {
   case "+":
@@ -123,6 +131,47 @@ switch (operand) {
     console.log(num1 ** num2);
     break;
   default:
-    console.log("❌ Error: Not a valid Operand");
-    break;
+    throw "Not a valid Operand";
 }
+
+
+
+
+} catch (error) {
+  console.error(error)
+}
+
+try {
+
+} catch (error) {
+  console.error(error)
+} finally {
+  console.log('I run no matter what')
+}
+
+let x = 10;
+let isEven
+
+try {
+	if (x > 0) {
+		isEven = (x % 2 == 0) ? true : false;
+	} else if (x <= 0) {
+		throw "Error - Value of 0 or below.";
+	}
+
+	console.log(isEven);
+} catch (err) {
+	console.log(err);
+} finally {
+	console.log(x);
+}
+
+
+
+console.log("Program ends")
+
+// Ternary Operator -------------------------------------------------------
+// num1 > 0 ? console.log('Positive Number') : console.log('Negative')
+
+// let ans = num1 > 0 ? 'Positive Number' : 'Negative'
+// console.log(ans)
